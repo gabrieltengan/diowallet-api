@@ -23,4 +23,18 @@ async function findAllByUser(req, res) {
     }
 }
 
-export default { create, findAllByUser }
+async function update(req, res) {
+    const { id } = req.params
+    const { _id: userId } = res.locals.user
+    const body = req.body
+
+    try{
+        await transactionService.update(id, body, userId)
+        return res.send()
+    }catch (error) {
+        return res.status(500).send(error.message)
+    }
+
+}
+
+export default { create, findAllByUser, update }

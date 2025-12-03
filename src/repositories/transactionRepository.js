@@ -8,4 +8,8 @@ async function findAllByUser(id) {
     return await TransactionSchema.find({ userId: id})
 }
 
-export default { create, findAllByUser }
+async function update(id, data) {
+    return await TransactionSchema.updateOne({ _id: id}, data)
+}
+
+export default { create, findAllByUser, update }

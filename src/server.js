@@ -2,12 +2,14 @@ import express, { json } from 'express'
 import autRouter from './routes/authRoutes.js'
 import transactionRouter from './routes/transactionRoutes.js'
 import { connectDb } from './config/database.js'
+import cors from 'cors'
 
 
 const app = express()
 
 connectDb()
 app.use(json())
+app.use(cors())
 app.use(autRouter)
 app.use(transactionRouter)
 

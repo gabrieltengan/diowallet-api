@@ -10,4 +10,11 @@ async function findAllByUser(id) {
     return await transactionRepository.findAllByUser(id)
 }
 
-export default { create, findAllByUser }
+async function update(id, body, userId) {
+    const isTransactionFromUser = await transactionRepository.findById(id)
+    if (userId !== isTransactionFromUser.userId)
+        throw new Error("You can't update a transaction that is not yours")
+    return await transactionRepository.update(id, body)
+}
+
+export default { create, findAllByUser, update }

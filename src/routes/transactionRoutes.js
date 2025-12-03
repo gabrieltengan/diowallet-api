@@ -10,5 +10,6 @@ transactionRouter.use(authMiddleware)
 
 transactionRouter.post("/transactions", validationSchemaMiddleare(CreateTransaction), transactionController.create)
 transactionRouter.get("/transactions", transactionController.findAllByUser)
+transactionRouter.put("/transactions/:id", transactionController.update)
 
 export default transactionRouter
